@@ -1,3 +1,77 @@
+Wednesday, December 16, 2026  -- version 1.1.0 (branch dev)
+Bug fixes, Matrix >= 1.6 compatibility, Fortran clean-up and a test suite.
+The Fortran clean-up (items 7-10) does not change results: hd.covsel, hd.covsel.eq,
+get.sigma and corr.thresh give bit-identical output before and after it. The
+permutation fix (item 1) does change results, and they are now correct.
+
+Bug fixes
+1) hd.covsel, hd.covsel.eq, get.sigma, Simulate: the fill-reducing permutation was
+   undone with t(P)@perm, which in Matrix >= 1.6 is the permutation itself, not its
+   inverse. Results came back with rows/columns in the wrong order (the likelihood
+   was right, the matrix was scrambled). Now uses invPerm(P@perm).
+2) perm.constr (used by hd.covsel.eq): "x slot is not of type double" error;
+   igf is now stored as double.
+3) reg.select: "subscript out of bounds" when the lars path is shorter than kmax
+   and the BIC values are positive (BIC matrix is now initialised with NA).
+4) sigma.f (used by get.sigma) tested an uninitialised IFLAG left over from a
+   commented-out Cholesky call; the dead test is removed.
+5) mvn.transf relied on my.ecdf, which was only defined in R/Untitled8.r. my.ecdf
+   now lives in mvn.transf.R and Untitled8.r is removed.
+
+Matrix package
+6) Deprecated coercions (as(x,"dgCMatrix"), as(x,"dsCMatrix"), as(x,"dgeMatrix"))
+   replaced, via internal helpers as_dgC()/as_dsC() in R/utils-matrix.R. Also in the
+   Rd examples and vignettes.
+
+Fortran
+7) No more console output or files from the Fortran: removed all WRITE(6,...)
+   statements and the slbf.dat / resultslbf.dat files that driver.f and drivereq.f
+   wrote to the working directory on every call. The verbose trace still goes
+   through R (DBLEPR in lb1new.f). Removed the unused LB1 printing routine,
+   write.f (dwrite/iwrite) and maintn.f (stand-alone test program, never compiled
+   into the package; see git history).
+8) Return codes: iflag = 3 when the initial value is not positive definite (was 1,
+   with a message on stdout); iflag = 4 when maxit evaluations are used (was 1).
+9) DO loops rewritten so gfortran no longer reports Fortran 2018 deleted features
+   (shared DO termination, DO ending on a statement other than CONTINUE).
+   Assumed-size dummy arrays declared (*) instead of (1) (fixes an out-of-bounds
+   warning in spcovmat.f); REAL*8 changed to DOUBLE PRECISION.
+10) Native routines registered (src/init.c, useDynLib(..., .registration = TRUE));
+    src/Makevars removed as it is no longer needed.
+
+R interface
+11) hd.covsel and hd.covsel.eq gain maxit (default 40000, previously hard-coded),
+    so long runs can be capped and then resumed with init.A = TRUE.
+12) hd.covsel and hd.covsel.eq warn when iflag != 0, saying what went wrong.
+13) method is checked with match.arg(); only "lbfgs" is implemented.
+14) verbose = n prints naf/nas with message() instead of print(); get.neighbs
+    progress uses message() instead of cat().
+15) hd.covsel.eq: a wrong-length igf is now an error (stop()) instead of returning
+    a character string.
+16) get.sigma uses inherits() instead of class() ==.
+
+Documentation
+17) hd.covsel / hd.covsel.eq: documented maxit and the iflag codes; $sigma is the
+    SAMPLE covariance on the pattern (use get.sigma() for fitted values); cputime
+    is in minutes, not seconds; L-BFGS link fixed.
+18) smoking: 57 subjects (34 "smokers", 23 "never-smoked"), not 51; reference
+    corrected to Spira et al. (2004) PNAS 101:10143 (GEO GSE994).
+19) Documented dgc2dgr, dgr2dgc and perm.constr (sparse.inv.cov-internal.Rd);
+    fixed T/F defaults, an invalid-UTF-8 character in get.neighbs.Rd (an error in
+    R 4.6), empty sections, ~kwd2 and line widths.
+
+Package
+20) testthat (3rd edition) test suite in tests/testthat: 47 tests covering
+    hd.covsel, hd.covsel.eq, get.sigma, Simulate, get.neighbs, corr.thresh and
+    utilities. Run with devtools::test().
+21) DESCRIPTION: version 1.1.0, ISO Date, GitHub URL and BugReports,
+    LazyDataCompression: xz, R >= 3.5.0, Suggests doParallel, foreach, testthat,
+    withr. Added .Rbuildignore and .gitignore.
+22) R CMD check --as-cran (R 4.6.2): from 1 ERROR, 8 WARNINGs, 7 NOTEs to 1 NOTE
+    (Authors@R / maintainer). Tests pass on R 4.3.2 (Matrix 1.6.5) and R 4.6.2
+    (Matrix 1.7.6).
+
+--------------------------------------------------------------
 Sunday, August 23, 2020
 many changes to get through the cran submission test suite
 

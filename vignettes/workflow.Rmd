@@ -28,7 +28,7 @@ we generate the $\Sigma^{-1}$ matrix.
 sinv<-diag(5)/
 sinv[1,2]=sinv[2,3]=sinv[3,4]=sinv[4,5]=0.
 sinv<-sinv+t(sinv)
-sinv<-as(sinv,"dsCMatrix")
+sinv<-forceSymmetric(as(sinv,"CsparseMatrix"))
 ```
 Then we generate data with mean zero and inverse covariance matrix sinv
 ```{r, echo=TRUE,eval=FALSE}

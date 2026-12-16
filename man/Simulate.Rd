@@ -35,11 +35,9 @@ A list with components
 \item{data }{a list of length nsim, each component of which is a nsamp by p matrix.}
 \item{n }{scalar - the number of  nonzero entries in the upper or lower triangle of sigma.inv.}
 \item{naf }{scalar - the number of nonzeroes in the sparse cholesky factorisation of sigma.inv.}
-\item{L }{ sparse matrix - the sparse cholesky facxtor of sigma.inv ordered to minimise fillin.}
+\item{L }{ sparse matrix - the sparse Cholesky factor of sigma.inv ordered to minimise fillin.}
 \item{perm }{ vector - the permutation required to minimise fillin.}
 
-}
-\references{
 }
 \author{
 Harri Kiiveri
@@ -47,15 +45,13 @@ Harri Kiiveri
 \note{
 Positive definiteness of sigma.inv is not checked.
 }
-\seealso{
-}
 \examples{
 library("Matrix")
 #generate sigma.inv 
 sinv<-diag(5)/2
 sinv[1,2]=sinv[2,3]=sinv[3,4]=sinv[4,5]=0.1
 sinv<-sinv+t(sinv)
-sinv<-as(sinv,"dsCMatrix")
+sinv<-forceSymmetric(as(sinv,"CsparseMatrix"))
 # generate data
 res<-Simulate(sigma.inv=sinv,M=NULL,nsamp=10000,nsim=1,seed=123)
 X<-res$data[[1]]

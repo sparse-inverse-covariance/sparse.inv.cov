@@ -30,7 +30,7 @@ Acad. Sci. USA, 101, 10143-10148.  The raw data may be obtained from the NCBI at
 'smokers' and 'never smokers were used in the paper; these correspond to Accession IDs GSM15684-
 15717 and GSM15718-15740, respectively.  Once the compressed CEL files (GSM15XYZ.CEL.gz) have been
 downloaded to a directory, they can be read in and rma-corrected as follows: usiing the following
-Bioconductor (http://www.bioconductor.org) packages:
+Bioconductor (https://www.bioconductor.org/) packages:
 
 ```{r, echo=TRUE,eval=FALSE}
 require(affy)

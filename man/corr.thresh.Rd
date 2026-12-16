@@ -9,7 +9,7 @@ Computes the largest absolute correlations by sequentially doing the calculation
 Potentially useful in determining the non-zero elements in the inverse covariance matrix.
 }
 \usage{
-corr.thresh(x, nlarge, block.size, nbin2 = 501, use.ginverse = F)
+corr.thresh(x, nlarge, block.size, nbin2 = 501, use.ginverse = FALSE)
 }
 \arguments{
   \item{x}{

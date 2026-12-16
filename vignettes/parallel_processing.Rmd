@@ -221,7 +221,7 @@ jjff  <-  unlist(regsel[names(regsel) == 'jjff'])
 if (BIC01.only == TRUE) {
     a01 <- new("dgTMatrix", i = as.integer(ii01 - 1),
                j = as.integer(jj01 - 1), x = rep(1, length(ii01)), Dim = as.integer(c(p,p)))
-    a01 <- as(a01, "dgCMatrix")
+    a01 <- as(a01, "generalMatrix")
     a01 <- a01 + t(a01)
     diag(a01) <- 1
     result <- list(a01 = a01)
@@ -242,11 +242,11 @@ if (BIC01.only == TRUE) {
     aff <- new("dgTMatrix", i = as.integer(iiff - 1), j = as.integer(jjff - 1),
                x = rep(1, length(iiff)), Dim = as.integer(c(p, p)))
     
-    a00 <- as(a00, "dgCMatrix")
-    a05 <- as(a05, "dgCMatrix")
-    a01 <- as(a01, "dgCMatrix")
-    a2p <- as(a2p, "dgCMatrix")
-    aff <- as(aff, "dgCMatrix")
+    a00 <- as(a00, "generalMatrix")
+    a05 <- as(a05, "generalMatrix")
+    a01 <- as(a01, "generalMatrix")
+    a2p <- as(a2p, "generalMatrix")
+    aff <- as(aff, "generalMatrix")
     a00 <- a00 + t(a00)
     a05 <- a05 + t(a05)
     a01 <- a01 + t(a01)

@@ -48,7 +48,7 @@ library("Matrix")
 sinv<-diag(5)/2
 sinv[1,2]=sinv[2,3]=sinv[3,4]=sinv[4,5]=0.1
 sinv<-sinv+t(sinv)
-sinv<-as(sinv,"dsCMatrix")
+sinv<-forceSymmetric(as(sinv,"CsparseMatrix"))
 # look at covariance matrix
 solve(sinv)
 # get rows 2,3,and 4 od sigma

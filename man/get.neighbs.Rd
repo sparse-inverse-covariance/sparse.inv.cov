@@ -8,7 +8,8 @@ Computes zero pattern in sigma inverse from the data matrix by using regression 
 each variable or gene on the remaining variables or genes and various BIC criteria.
 }
 \usage{
-get.neighbs(X, kmax = trunc(nrow(X)/10), ff = 0, cols=1:ncol(X),lars.type="stepwise",BIC01.only=FALSE)
+get.neighbs(X, kmax = trunc(nrow(X)/10), ff = 0, cols = 1:ncol(X),
+            lars.type = "stepwise", BIC01.only = FALSE)
 }
 \arguments{
 \item{X}{
@@ -63,7 +64,7 @@ Regression. Available at
  Chen J, Chen Z: Extended Bayesian information criteria for model selection with
 large model spaces. Biometrika 2008, 95 ,3:759-771.  Efron, Bradley; Hastie, Trevor;
 Johnstone, Iain and Tibshirani, Robert (2004). "Least Angle Regression". Annals of
-Statistics 32 (2): pp. 407–499.
+Statistics 32 (2): pp. 407--499.
 }
 \author{
 Harri Kiiveri

@@ -8,7 +8,7 @@ for function hd.covsel
 A convenience function for creating a sparse adjaceny matrix by correlation thresholding.
 }
 \usage{
-get.thresh.adj(obj, topno, p, include.diagonal = T)
+get.thresh.adj(obj, topno, p, include.diagonal = TRUE)
 }
 \arguments{
   \item{obj}{
@@ -28,15 +28,10 @@ logical - if true include the diagonals in the adjacency matrix
 Uses the sparse matrix library "Matrix"
 }
 \value{
-A sparse symmetric adjacency matric of class "dsCMatrix"
-}
-\references{
-
+A sparse symmetric adjacency matrix of class "dsCMatrix"
 }
 \author{
 Harri Kiiveri
-}
-\note{
 }
 \seealso{
 \code{\link{corr.thresh}}

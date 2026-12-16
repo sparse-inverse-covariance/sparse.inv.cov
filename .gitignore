@@ -1,0 +1,11 @@
+# compiled code
+src/*.o
+src/*.so
+src/*.dll
+src/symbols.rds
+# R / editor droppings
+.Rhistory
+.RData
+*~
+# built vignettes
+inst/doc

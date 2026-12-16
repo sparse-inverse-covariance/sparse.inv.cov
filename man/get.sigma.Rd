@@ -49,7 +49,7 @@ a[ind]<-1
 a<-matrix(a,ncol=5)*.1
 a<-a+t(a)
 diag(a)<-1
-a<-as(a,"dsCMatrix")
+a<-forceSymmetric(as(a,"CsparseMatrix"))
 # do usual inversion
 solve(a)
 # compute subset of elements of sigma
@@ -59,4 +59,3 @@ b[[1]]
 % Add one or more standard keywords, see file 'KEYWORDS' in the
 % R documentation directory.
 \keyword{ multivariate }
-\keyword{ ~kwd2 }% __ONLY ONE__ keyword per line
