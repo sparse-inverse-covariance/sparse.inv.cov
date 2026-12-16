@@ -2,8 +2,10 @@ Package: sparse.inv.cov
 Version: 1.1.0
 Date: 2026-12-16
 Title: Fitting Very Large Sparse Gaussian Graphical Models
-Author: Harri Kiiveri
-Maintainer: Rob Dunne <rob.dunne@csiro.au>
+Authors@R: c(
+    person("Harri", "Kiiveri", role = "aut"),
+    person("Rob", "Dunne", role = c("aut", "cre"),
+           email = "rob.dunne@csiro.au"))
 Depends: 
     R (>= 3.5.0)
 Imports: lars, Matrix, methods

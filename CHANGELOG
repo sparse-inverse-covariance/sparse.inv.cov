@@ -64,11 +64,11 @@ Package
 20) testthat (3rd edition) test suite in tests/testthat: 47 tests covering
     hd.covsel, hd.covsel.eq, get.sigma, Simulate, get.neighbs, corr.thresh and
     utilities. Run with devtools::test().
-21) DESCRIPTION: version 1.1.0, ISO Date, GitHub URL and BugReports,
+21) DESCRIPTION: Authors@R (Harri Kiiveri aut; Rob Dunne aut, cre), version 1.1.0, ISO Date, GitHub URL and BugReports,
     LazyDataCompression: xz, R >= 3.5.0, Suggests doParallel, foreach, testthat,
     withr. Added .Rbuildignore and .gitignore.
 22) R CMD check --as-cran (R 4.6.2): from 1 ERROR, 8 WARNINGs, 7 NOTEs to 1 NOTE
-    (Authors@R / maintainer). Tests pass on R 4.3.2 (Matrix 1.6.5) and R 4.6.2
+    ("New submission", which every package not yet on CRAN gets). Tests pass on R 4.3.2 (Matrix 1.6.5) and R 4.6.2
     (Matrix 1.7.6).
 
 --------------------------------------------------------------
