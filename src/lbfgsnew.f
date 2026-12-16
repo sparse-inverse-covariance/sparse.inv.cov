@@ -246,7 +246,6 @@ C
   10  ITER= 0
       IF(N.LE.0.OR.M.LE.0) GO TO 196
       IF(GTOL.LE.1.D-04) THEN
-        IF(LP.GT.0) WRITE(LP,245)
         GTOL=9.D-01
       ENDIF
       NFUN= 1
@@ -254,10 +253,12 @@ C
       FINISH= .FALSE.
       IF(DIAGCO) THEN
          DO 30 I=1,N
- 30      IF (DIAG(I).LE.ZERO) GO TO 195
+         IF (DIAG(I).LE.ZERO) GO TO 195
+30    CONTINUE
       ELSE
          DO 40 I=1,N
- 40      DIAG(I)= 1.0D0
+         DIAG(I)= 1.0D0
+40    CONTINUE
       ENDIF
 C
 C     THE WORK VECTOR W IS DIVIDED AS FOLLOWS:
@@ -278,7 +279,8 @@ C
       ISPT= N+2*M
       IYPT= ISPT+N*M     
       DO 50 I=1,N
- 50   W(ISPT+I)= -G(I)*DIAG(I)
+      W(ISPT+I)= -G(I)*DIAG(I)
+50    CONTINUE
       GNORM= DSQRT(DDOT(N,G,1,G,1))
       STP1= ONE/GNORM
 C
@@ -287,8 +289,6 @@ C
       FTOL= 1.0D-4
       MAXFEV= 20
 C
-      IF(IPRINT(1).GE.0) CALL LB1(IPRINT,ITER,NFUN,
-     *                     GNORM,N,M,X,F,G,STP,FINISH)
 C
 C    --------------------
 C     MAIN ITERATION LOOP
@@ -305,7 +305,8 @@ C
       IF(.NOT.DIAGCO) THEN
          YY= DDOT(N,W(IYPT+NPT+1),1,W(IYPT+NPT+1),1)
          DO 90 I=1,N
-   90    DIAG(I)= YS/YY
+         DIAG(I)= YS/YY
+90    CONTINUE
       ELSE
          IFLAG=2
          RETURN
@@ -313,7 +314,8 @@ C
  100  CONTINUE
       IF(DIAGCO) THEN
         DO 110 I=1,N
- 110    IF (DIAG(I).LE.ZERO) GO TO 195
+        IF (DIAG(I).LE.ZERO) GO TO 195
+110   CONTINUE
       ENDIF
 C
 C     COMPUTE -H*G USING THE FORMULA GIVEN IN: Nocedal, J. 1980,
@@ -325,7 +327,8 @@ C
       IF (POINT.EQ.0) CP=M
       W(N+CP)= ONE/YS
       DO 112 I=1,N
- 112  W(I)= -G(I)
+      W(I)= -G(I)
+112   CONTINUE
       CP= POINT
       DO 125 I= 1,BOUND
          CP=CP-1
@@ -338,7 +341,8 @@ C
  125  CONTINUE
 C
       DO 130 I=1,N
- 130  W(I)=DIAG(I)*W(I)
+      W(I)=DIAG(I)*W(I)
+130   CONTINUE
 C
       DO 145 I=1,BOUND
          YR= DDOT(N,W(IYPT+CP*N+1),1,W,1)
@@ -355,7 +359,8 @@ C     STORE THE NEW SEARCH DIRECTION
 C     ------------------------------
 C
        DO 160 I=1,N
- 160   W(ISPT+POINT*N+I)= W(I)
+       W(ISPT+POINT*N+I)= W(I)
+160   CONTINUE
 C
 C     OBTAIN THE ONE-DIMENSIONAL MINIMIZER OF THE FUNCTION 
 C     BY USING THE LINE SEARCH ROUTINE MCSRCH
@@ -364,7 +369,8 @@ C     ----------------------------------------------------
       STP=ONE
       IF (ITER.EQ.1) STP=STP1
       DO 170 I=1,N
- 170  W(I)=G(I)
+      W(I)=G(I)
+170   CONTINUE
  172  CONTINUE
       IF(LSI.EQ.0)then
       CALL LCSRCH(N,X,F,G,W(ISPT+POINT*N+1),STP,FTOL,
@@ -387,7 +393,8 @@ C
       NPT=POINT*N
       DO 175 I=1,N
       W(ISPT+NPT+I)= STP*W(ISPT+NPT+I)
- 175  W(IYPT+NPT+I)= G(I)-W(I)
+      W(IYPT+NPT+I)= G(I)-W(I)
+175   CONTINUE
       POINT=POINT+1
       IF (POINT.EQ.M)POINT=0
 C
@@ -414,103 +421,17 @@ C     END OF MAIN ITERATION LOOP. ERROR EXITS.
 C     ------------------------------------------------------------
 C
  190  IFLAG=-1
-      IF(LP.GT.0) WRITE(LP,200) INFO
       RETURN
  195  IFLAG=-2
-      IF(LP.GT.0) WRITE(LP,235) I
       RETURN
  196  IFLAG= -3
-      IF(LP.GT.0) WRITE(LP,240)
 C
-C     FORMATS
-C     -------
-C
- 200  FORMAT(/' IFLAG= -1 ',/' LINE SEARCH FAILED. SEE'
-     .          ' DOCUMENTATION OF ROUTINE MCSRCH',/' ERROR RETURN'
-     .          ' OF LINE SEARCH: INFO= ',I2,/
-     .      ' POSSIBLE CAUSES: FUNCTION OR GRADIENT ARE INCORRECT',/,
-     .          ' OR INCORRECT TOLERANCES')
- 235  FORMAT(/' IFLAG= -2',/' THE',I5,'-TH DIAGONAL ELEMENT OF THE',/,
-     .       ' INVERSE HESSIAN APPROXIMATION IS NOT POSITIVE')
- 240  FORMAT(/' IFLAG= -3',/' IMPROPER INPUT PARAMETERS (N OR M',
-     .       ' ARE NOT POSITIVE)')
- 245  FORMAT(/'  GTOL IS LESS THAN OR EQUAL TO 1.D-04',
-     .       / ' IT HAS BEEN RESET TO 9.D-01')
       RETURN
       END
 C
 C     LAST LINE OF SUBROUTINE LBFGS
 C
 C
-      SUBROUTINE LB1(IPRINT,ITER,NFUN,
-     *                     GNORM,N,M,X,F,G,STP,FINISH)
-C
-C     -------------------------------------------------------------
-C     THIS ROUTINE PRINTS MONITORING INFORMATION. THE FREQUENCY AND
-C     AMOUNT OF OUTPUT ARE CONTROLLED BY IPRINT.
-C     -------------------------------------------------------------
-C
-      INTEGER IPRINT(2),ITER,NFUN,LP,MP,N,M
-      DOUBLE PRECISION X(N),G(N),F,GNORM,STP,GTOL,STPMIN,STPMAX
-      LOGICAL FINISH
-      COMMON /LB3/MP,LP,GTOL,STPMIN,STPMAX
-C
-      IF (ITER.EQ.0)THEN
-           WRITE(MP,10)
-           WRITE(MP,20) N,M
-           WRITE(MP,30)F,GNORM
-                 IF (IPRINT(2).GE.1)THEN
-                     WRITE(MP,40)
-                     WRITE(MP,50) (X(I),I=1,N)
-                     WRITE(MP,60)
-                     WRITE(MP,50) (G(I),I=1,N)
-                  ENDIF
-           WRITE(MP,10)
-           WRITE(MP,70)
-      ELSE
-          IF ((IPRINT(1).EQ.0).AND.(ITER.NE.1.AND..NOT.FINISH))RETURN
-              IF (IPRINT(1).NE.0)THEN
-                   IF(MOD(ITER-1,IPRINT(1)).EQ.0.OR.FINISH)THEN
-                         IF(IPRINT(2).GT.1.AND.ITER.GT.1) WRITE(MP,70)
-                         WRITE(MP,80)ITER,NFUN,F,GNORM,STP
-                   ELSE
-                         RETURN
-                   ENDIF
-              ELSE
-                   IF( IPRINT(2).GT.1.AND.FINISH) WRITE(MP,70)
-                   WRITE(MP,80)ITER,NFUN,F,GNORM,STP
-              ENDIF
-              IF (IPRINT(2).EQ.2.OR.IPRINT(2).EQ.3)THEN
-                    IF (FINISH)THEN
-                        WRITE(MP,90)
-                    ELSE
-                        WRITE(MP,40)
-                    ENDIF
-                      WRITE(MP,50)(X(I),I=1,N)
-                  IF (IPRINT(2).EQ.3)THEN
-                      WRITE(MP,60)
-                      WRITE(MP,50)(G(I),I=1,N)
-                  ENDIF
-              ENDIF
-            IF (FINISH) WRITE(MP,100)
-      ENDIF
-C
- 10   FORMAT('*************************************************')
- 20   FORMAT('  N=',I5,'   NUMBER OF CORRECTIONS=',I5,
-     .       /,  '       INITIAL VALUES')
- 30   FORMAT(' F= ',1PD10.3,'   GNORM= ',1PD10.3)
- 40   FORMAT(' VECTOR X= ')
- 50   FORMAT(6(2X,1PD10.3))
- 60   FORMAT(' GRADIENT VECTOR G= ')
- 70   FORMAT(/'   I   NFN',6X,'FUNC',14X,'MAX GRADIENT',
-     1      6X,'STEPLENGTH'/)
- 80   FORMAT(2(I5,1X),3X,3(1PD16.9,2X))
- 90   FORMAT(' FINAL POINT X= ')
- 100  FORMAT(/' THE MINIMIZATION TERMINATED WITHOUT DETECTING ERRORS.',
-     .       /' IFLAG = 0')
-C
-      RETURN
-      END
 C     ******
 C
 C
@@ -534,7 +455,7 @@ c     constant times a vector plus a vector.
 c     uses unrolled loops for increments equal to one.
 c     jack dongarra, linpack, 3/11/78.
 c
-      double precision dx(1),dy(1),da
+      double precision dx(*),dy(*),da
       integer i,incx,incy,ix,iy,m,mp1,n
 c
       if(n.le.0)return
@@ -585,7 +506,7 @@ c     forms the dot product of two vectors.
 c     uses unrolled loops for increments equal to one.
 c     jack dongarra, linpack, 3/11/78.
 c
-      double precision dx(1),dy(1),dtemp
+      double precision dx(*),dy(*),dtemp
       integer i,incx,incy,ix,iy,m,mp1,n
 c
       ddot = 0.0d0
@@ -783,8 +704,6 @@ C
          DGINIT = DGINIT + G(J)*S(J)
    10    CONTINUE
       IF (DGINIT .GE. ZERO) then
-         write(LP,15)
-   15    FORMAT(/'  THE SEARCH DIRECTION IS NOT A DESCENT DIRECTION')
          RETURN
          ENDIF
 C

@@ -3,7 +3,7 @@ C
      1                  PERM,PERMI,ILT,JLT,LT,A,AT,P)
       DOUBLE PRECISION  X(N), F, T ,AF(*),L(*),LD,TR,
      1                  CMULTA(*),LT(*),A(*),AT(*)
-      INTEGER IAF(*),JAF(*),IFLAG ,NAF,N,IASUB(*),PERM(*),ILT(*),JLT(*),
+      INTEGER IAF(*),JAF(*),NAF,N,IASUB(*),PERM(*),ILT(*),JLT(*),
      1         P,PERMI(*)
 C
 C ROUTINE TO EVALUATE SIGMA AT FILLIN POSITIONS
@@ -12,18 +12,16 @@ C
        CALL RZERO(NAF,AT)
        Call RZERO(NAF,A)
        DO 5 I=1,N
- 5     AF(IASUB(I))=X(I)
+       AF(IASUB(I))=X(I)
+5     CONTINUE
 C COMPUTE SPARSE CHOLESKY FACTOR OF SIGMA INVERSE
 C not needed now
 C       CALL SPCHOL(P,IAF,JAF,AF,L,NAF,IFLAG)
 
-       IF(IFLAG.EQ.1)THEN
-       F=1.0D38
-       RETURN
-       ENDIF
        
        DO 7 I=1,NAF
-7      LT(I)=L(PERM(I))
+       LT(I)=L(PERM(I))
+7     CONTINUE
 
 C COMPUTE ELEMENTS OF SIGMA
 

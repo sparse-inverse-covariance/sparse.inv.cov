@@ -1,6 +1,6 @@
 c-----------------------------------------------------------------------
       subroutine atmux (n,m, x, y, a, ja, ia)
-      real*8 x(*), y(*), a(*)
+      double precision x(*), y(*), a(*)
       integer n,m, ia(*), ja(*)
 c-----------------------------------------------------------------------
 c         transp( A ) times a vector    hacked by hk (added row dim m)

@@ -4,8 +4,8 @@ get.sigma<-function (A)
     A <- as_dgC(A)
     p <- ncol(A)
     symmetric.A <- as(A, "symmetricMatrix")
-    check<-try(res <- Cholesky(symmetric.A, LDL = FALSE, perm = TRUE),silent=T)
-    if(class(check)=="try-error")return("matrix not positive definite")
+    check<-try(res <- Cholesky(symmetric.A, LDL = FALSE, perm = TRUE),silent=TRUE)
+    if(inherits(check,"try-error"))return("matrix not positive definite")
     L <- expand(res)$L
     P <- (expand(res)$P)
     perm <- P@perm

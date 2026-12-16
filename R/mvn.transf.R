@@ -15,3 +15,14 @@ X<-sweep(X,2,m,"+")
 X
 }
 
+################
+my.ecdf<-function(x,delta)
+{
+# empirical cdf of x, clipped to [delta, 1-delta]
+deltac<-1-delta
+a<-ecdf(x)
+f<-a(x)
+f[f<delta]<-delta
+f[f>deltac]<-deltac
+f
+}

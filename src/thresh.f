@@ -20,7 +20,7 @@ c
              l=0
              do 10 i=nb(ib),nb(ib+1)-1
              
-             do 10 j=i+1,p
+             do 101 j=i+1,p
              l=l+1
              z(l)=0.0d0
              call iprod(x,n,i,j,z(l))
@@ -28,7 +28,8 @@ c             do 20 k=1,n
 c  20         z(l)=z(l)+x(k,i)*x(k,j)
               irow(l)=i
               jrow(l)=j
-  10          continue
+101   CONTINUE
+10    CONTINUE
 c
               call histupd(z,l,nbin2,iy)
 c
@@ -42,13 +43,15 @@ c concatenate best so far with new data
               do 30 ii=1,nlarge
               zstor(ii)=ztop(ii)
               istor(ii)=itop(ii)
- 30           jstor(ii)=jtop(ii)
+              jstor(ii)=jtop(ii)
+30    CONTINUE
 c add new data
               do 40 ii=1,ntop1
               ik=ii+nlarge
               zstor(ik)=z(ii)
               istor(ik)=irow(ii)
- 40           jstor(ik)=jrow(ii)
+              jstor(ik)=jrow(ii)
+40    CONTINUE
 c find largest ones and update best
               nz=nlarge+ntop1
           call sortit0(zstor,istor,jstor,nz,perm,ztop,itop,jtop,nlarge,

@@ -9,14 +9,16 @@ C ASSUMES THAT UNDEFINED FUNCTION VALUES ARE GIVEN A VERY LARGE VALUE
       IF(INFO.EQ.-1)GO TO 20
       NFEV=0
       DO 10 j=1,N
- 10   WA(J)=X(J)
+      WA(J)=X(J)
+10    CONTINUE
       F0=F
  20   CONTINUE
       IF((F.GE.F0).AND.(NFEV.LE.MAXFEV))THEN
         IF(INFO.EQ.-1) STP=STP/2
 c        write(6,*)STP,F,F0
         DO 30 J=1,N
- 30     X(J)=WA(J)+STP*S(J)
+        X(J)=WA(J)+STP*S(J)
+30    CONTINUE
         NFEV=NFEV+1
         INFO=-1
       RETURN

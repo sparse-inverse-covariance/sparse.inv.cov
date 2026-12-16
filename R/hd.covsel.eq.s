@@ -1,6 +1,7 @@
 hd.covsel.eq<-function(X,A,igf,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
-                    verbose=-1,init.A=FALSE,type="inv.cov")
+                    verbose=-1,init.A=FALSE,type="inv.cov",maxit=40000)
   {
+    method<-match.arg(method)   # only L-BFGS is implemented
     # function to fit high dimensional covariance selection models
     # X - is n by p raw data matrix
     # A - is a p by p sparse incidence matrix (dgCMatrix)defining the non zeros in sigma invers
@@ -27,7 +28,7 @@ hd.covsel.eq<-function(X,A,igf,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     }
 
     symmetric.A<-as(A,"symmetricMatrix")  # fills in both upper and lower triangle to make "a" symmetric
-    if(length(igf)!=length(symmetric.A@x))return("Error: igf must be of length A@x for A symmetric")
+    if(length(igf)!=length(symmetric.A@x))stop("igf must be of length A@x for A symmetric")
     nr<-as.integer(length(unique(igf)))   # ?? check igf is valid as well
 
     res<-Cholesky(symmetric.A,LDL=FALSE,perm=TRUE)
@@ -52,8 +53,8 @@ hd.covsel.eq<-function(X,A,igf,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     nas<-length(A@i)
     ip<- -1
     if (verbose>0){
-      print(paste("naf =",naf, sep= ""))
-      print(paste("nas =",nas, sep= ""))
+      message("naf = ", naf)
+      message("nas = ", nas)
       ip<-as.integer(verbose)
     }
 # set up additonal arrays needed  in driver for contraints
@@ -74,7 +75,7 @@ hd.covsel.eq<-function(X,A,igf,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
                  as.integer(naf),
                  as.integer(nsamp),
                  as.integer(m),
-                 as.integer(maxit<-40000),
+                 as.integer(maxit),
                  as.integer(lsi<-0),
                  as.integer( nwork<- n*(2*m +1)+2*m ),
                  as.integer(symmetric.A@p+1),   #IAO
@@ -172,6 +173,7 @@ hd.covsel.eq<-function(X,A,igf,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     if(!is.null(fitted))fitted<-fitted[perm,perm]
     sinv<-sinv[perm,perm]
     sinv<-as(sinv,"symmetricMatrix")
+    covsel_check_iflag(z[[16]], maxit)
     list(sigma=sigma,sigma.inv=sinv,fitted=fitted,iflag=z[[16]],niter=z[[39]],nfunc=z[[40]],
          cputime=z[[17]],gnorm=z[[41]],stp=z[[42]],naf=naf,nas=nas,perm=perm.sav,type=type,F=z[[19]])
   }

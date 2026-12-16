@@ -26,7 +26,7 @@ get.neighbs<-function(X,kmax=trunc(nrow(X)/10),ff=0,cols=1:ncol(X),
     ii00<-NULL ;ii05<-NULL;ii01<-NULL;ii2p<-NULL;iiff<-NULL
     jj00<-NULL ;jj05<-NULL;jj01<-NULL;jj2p<-NULL;jjff<-NULL
     for(i in cols){
-      if(i%%1000==0)cat("processing variable ",i,"\n")
+      if(i%%1000==0)message("processing variable ",i)
       res<-reg.select(X[,-i],X[,i]*sf[i],kmax=kmax,ff=ff,N=N,
                       lars.type=lars.type,lars.normalise=lars.normalise, lars.intercept = lars.intercept)
       

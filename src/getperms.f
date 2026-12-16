@@ -6,10 +6,12 @@ c na is in fact ia(p+1)-1
          integer tmp(p)
          double precision a(na),b(na)
          do 5 i=1,na
- 5       a(i)=dble(i)
+         a(i)=dble(i)
+5     CONTINUE
          call rowtocol(ia,ja,a,iat,jat,b,tmp,p)
          do 10 i=1,na
- 10      perm(i)=idint(b(i))
+         perm(i)=idint(b(i))
+10    CONTINUE
          call qsorti(permi,na,perm)
          return
          end

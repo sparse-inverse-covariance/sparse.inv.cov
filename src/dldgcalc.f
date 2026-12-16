@@ -6,14 +6,15 @@
            d=1/g(ig(i+1)-1)
            d2=d*d
            xs=0.0d0
-           do 10 k=ig(i),ig(i+1)-1
+           do 101 k=ig(i),ig(i+1)-1
            if(i.ne.jg(k))then
            dldg(k)=-dldsi(k)*d
            xs=xs+g(k)*d2*dldsi(k)
            else
            dldg(k)=xs-dldsi(k)*d2
            endif
- 10        continue
+101   CONTINUE
+10    CONTINUE
            return
            end
            

@@ -66,7 +66,8 @@ c from constraints  compute matrix gg
        call getg(n,igf,gg,igg,jgg)
 c compute divisors
        do 17 i=1,n
- 17    g(i)=1.0d0
+       g(i)=1.0d0
+17    CONTINUE
        call atmux(n,nr,g,div,gg,jgg,igg)
 C----------------------------------------------
        CALL SPCOVMAT(P,IA0,JA0,XX,NSAMP,S,IDIA)
@@ -92,7 +93,8 @@ C          X(IDIA(I))=1000.0D0
          ELSE
          CALL RZERO(N,X)
          DO 110 I=1,N
- 110     X(I)=A0(I)
+         X(I)=A0(I)
+110   CONTINUE
          ENDIF
 c        OPEN(UNIT=25,FILE="C:\ITER.DAT")
 c         read(25,*)(X(I),I=1,N)
@@ -115,14 +117,15 @@ c compute xr and gr assuming initial values specifed via inverse cov matrix
       call atmux(n,nr,gam,xr,gg,jgg,igg)
       endif
       do 115 i=1,nr
- 115  xr(i)=xr(i)/div(i)
+      xr(i)=xr(i)/div(i)
+115   CONTINUE
 C---------------------------------------------------------------
      
       NFTOTL=1
       
       IF(F.GT.1.0D36)THEN
-      WRITE(6,'("INITIAL VALUE NOT POSITIVE DEFINITE")')
-      IFLAG=1
+C     INITIAL VALUE NOT POSITIVE DEFINITE: REPORTED BY THE R WRAPPER
+      IFLAG=3
       RETURN
       ENDIF
      
@@ -164,18 +167,20 @@ C      DIAGCO=.TRUE. is slower
       UNDEF=1.0d38
       do 15 I=1,N
 c      a(i)=1.0d0
-  15  diag(i)=1.0d0
+      diag(i)=1.0d0
+15    CONTINUE
 C
 c       CALL SFUN (N, X, F, G,IAF,JAF,AF,L,S,IASUB,CMULTA,
 c     1                  PERM,PERMI,IAFT,JAFT,LT,A,AT,P)
  20   CONTINUE
        If(IFLAG.EQ.2)THEN
         DO 210 J=1,N
- 210    A0(J)=A(IASUB(J))
+        A0(J)=A(IASUB(J))
+210   CONTINUE
         CALL DHESS(IA0,JA0,A0,P,N,DIAG)
         DO 215 J=1,N
- 215    DIAG(J)=1/DIAG(J)
-        write(6,'("IM here")')
+        DIAG(J)=1/DIAG(J)
+215   CONTINUE
         ELSE
        Call RZERO(N,BBB)
 C----------------------------------------------------
@@ -238,7 +243,10 @@ C     1       ,UNDEF,LSI,ITER)
       IF(IFLAG.LE.0) GO TO 50
       ICALL=ICALL + 1
 C     WE ALLOW AT MOST MAXIT EVALUATIONS OF F AND G
-      IF(ICALL.GT.MAXIT) GO TO 50
+      IF(ICALL.GT.MAXIT)THEN
+        IFLAG=4
+        GO TO 50
+      ENDIF
       GO TO 20
   50  CONTINUE
 C-------------------------------------------------------------
@@ -249,36 +257,6 @@ C-------------------------------------------------------------
       cputime=(time1-time0)/60.0
 
 
-      if (IPRINT(1).GE.0) then
-         write(6,*)'Total cputime in minutes',cputime
-         WRITE(6,'(" Number of function calls",I8)')ICALL+1
-         NC=P+1
-         OPEN(UNIT=12,FILE="resultslbf.dat")
-         CALL IWRITE(NC,NC,IA0,12)
-         CALL IWRITE(NC,N,JA0,12)
-         CALL DWRITE(NC,N,X,12)
-         OPEN(UNIT=14,FILE="slbf.dat")
-         CALL IWRITE(NC,NC,IA0,14)
-         CALL IWRITE(NC,N,JA0,14)
-         CALL DWRITE(NC,N,S,14)
-c         WRITE(6,'("OUTPUT IN FILES slbf.dat and resultslbf.dat")')
-      end if
-
-
-        write (6,*)"ITER"
-        write (6,*) ITER
-        write (6,*) "NFUN"
-        write (6,*) NFUN
-        write (6,*) "GNORM"
-        write (6,*) GNORM
-        write (6,*) "STP"
-        write (6,*) STP
-        write (6,*) "time0"
-        write (6,*) time0
-        write (6,*) "time1"
-        write (6,*) time1
-        write (6,*) "cputime"
-        write (6,*) cputime
 
 
 

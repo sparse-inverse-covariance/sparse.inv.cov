@@ -4,7 +4,8 @@
          do 10 i=1,n
          jg(i)=igf(i)
          g(i)=1.0d0
- 10      ig(i)=i
+         ig(i)=i
+10    CONTINUE
          ig(n+1)=n+1
          return
          end

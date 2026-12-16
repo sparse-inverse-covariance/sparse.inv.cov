@@ -68,7 +68,7 @@ neg_loglik <- function(Om, S) {
   -(as.numeric(determinant(Om, logarithm = TRUE)$modulus) - sum(S * Om))
 }
 
-# Run code that calls the Fortran (which prints an iteration trace to stdout)
+# Run code that may print (e.g. the verbose iteration trace)
 quietly <- function(expr) {
   out <- NULL
   utils::capture.output(out <- expr)

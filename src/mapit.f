@@ -17,7 +17,8 @@ c             na=ia(p+1)-1
              else
              cmulta(k)=2.0D0
              endif
- 20          tmp(ja(k))=a(k)
+             tmp(ja(k))=a(k)
+20    CONTINUE
              do 30 k=iaf(i),iaf(i+1)-1
 
 c             WRITE(6,*) i
@@ -26,7 +27,8 @@ c             WRITE(6,*) k
 c             WRITE(6,*) jaf(k)
 c             WRITE(6,*) tmp(jaf(k))
 c             WRITE(6,*) af(k)
- 30          af(k)=tmp(jaf(k))
+             af(k)=tmp(jaf(k))
+30    CONTINUE
  10          continue
              k=1
              do 40 j=1,naf

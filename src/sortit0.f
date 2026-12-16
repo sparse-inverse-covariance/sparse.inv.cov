@@ -5,7 +5,8 @@
           double precision z(nz),ztop(nlarge),tmp(nz)
            im=nz+1
            do 5 i=1,nz
-   5       tmp(i)=dabs(z(i))
+           tmp(i)=dabs(z(i))
+5     CONTINUE
            call qsorti0(perm,nz,tmp)
            do 10 i=1,nlarge
            im=im-1

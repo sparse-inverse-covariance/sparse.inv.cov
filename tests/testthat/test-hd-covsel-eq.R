@@ -60,6 +60,6 @@ test_that("types 'part.corr' and 'regn' run and keep the zero pattern", {
   }
 })
 
-test_that("wrong-length igf gives an error message", {
-  expect_match(hd.covsel.eq(X, A, igf = 1:3, nsamp = nrow(X)), "igf must be")
+test_that("wrong-length igf is an error", {
+  expect_error(hd.covsel.eq(X, A, igf = 1:3, nsamp = nrow(X)), "igf must be")
 })

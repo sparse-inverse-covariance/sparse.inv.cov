@@ -5,11 +5,12 @@ c compute diagonals of hessian matrix dh
         double precision a(n),dh(n),dij,sii(p)
 c       store diagonals
         do 10 i=1,p
- 10     sii(i)=a(ia(i+1)-1)
+        sii(i)=a(ia(i+1)-1)
+10    CONTINUE
 c       compute diagonal elements of hessian
         l=0
         do 20 i=1,p
-        do 20 k=ia(i),ia(i+1)-1
+        do 201 k=ia(i),ia(i+1)-1
         j=ja(k)
         l=l+1
         if(i.eq.j)then
@@ -18,7 +19,8 @@ c       compute diagonal elements of hessian
         dij=0.0d0
         endif
         dh(l)=(2-dij)*sii(i)*sii(j)+2*(1-dij)*a(l)*a(l)
- 20     continue
+201   CONTINUE
+20    CONTINUE
         return
         end
                 

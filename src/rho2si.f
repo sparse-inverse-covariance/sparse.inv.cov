@@ -6,16 +6,18 @@ c        subroutines to map between rpo and sigma.inverse parameterisations  bot
          tmp(1)=si(1)**.5
 c        collect diagonal elements
          do 5 i=2,p
-  5      tmp(i)=g(ig(i+1)-1)**0.5
+         tmp(i)=g(ig(i+1)-1)**0.5
+5     CONTINUE
          do 10 i=2,p
-         do 10 k=ig(i),ig(i+1)-1
+         do 101 k=ig(i),ig(i+1)-1
 c         write(6,*)i,jg(k)
          if(i.eq.jg(k))then
          si(k)=g(k)
          else
          si(k)=g(k)*tmp(i)*tmp(jg(k))
          endif
- 10      continue
+101   CONTINUE
+10    CONTINUE
          return
          end
          
@@ -26,15 +28,17 @@ c         write(6,*)i,jg(k)
          tmp(1)=si(1)**0.5
 c        collect diagonal elements
          do 5 i=2,p
- 5        tmp(i)=si(ig(i+1)-1)**0.5
+          tmp(i)=si(ig(i+1)-1)**0.5
+5     CONTINUE
          do 10 i=2,p
-         do 10 k=ig(i),ig(i+1)-1
+         do 102 k=ig(i),ig(i+1)-1
 c         write(6,*)i,jg(k)
          if(i.eq.jg(k))then
          g(k)=si(k)
          else
          g(k)=si(k)/(tmp(i)*tmp(jg(k)))
          endif
- 10      continue
+102   CONTINUE
+10    CONTINUE
          return
          end
