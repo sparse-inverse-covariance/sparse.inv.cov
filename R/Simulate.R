@@ -7,7 +7,7 @@ res<-Cholesky(sigma.inv,LDL=FALSE,perm=TRUE)
 L<-expand(res)$L
 P<-expand(res)$P
 perm<-P@perm
-iperm<-t(P)@perm
+iperm<-invPerm(perm)  # invPerm(): t(P)@perm is not the inverse permutation in Matrix >= 1.6
 # permute a for minimum fillin
 # a<-a[perm,perm]
 L<-as(t(L),"dgCMatrix") # row rep = col rep of transpose

@@ -103,8 +103,8 @@ hd.covsel<-function(X,A,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     diag(si)<-diag(si)/2
     si<-as(si,"symmetricMatrix") #as(.,"dsCMatrix") is deprecated; do use as(., "symmetricMatrix")
     # undo permutation
-    P<-t(P)
-    perm<-P@perm
+    # invPerm(): t(P)@perm is not the inverse permutation in Matrix >= 1.6
+    perm<-invPerm(P@perm)
     sigma<-ss[perm,perm]
     sigma.inv<-si[perm,perm]
 

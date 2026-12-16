@@ -34,7 +34,7 @@ reg.select<-function(X,y,kmax=5,ff=1,N=nrow(X),
         }
     }
     # Compute BICs
-    BICS<-matrix(0,nrow=kmax,ncol=5)      # kmax+1 ?
+    BICS<-matrix(NA_real_,nrow=kmax,ncol=5)  # NA, not 0: rows beyond the lars path must never be the minimum
     colnames(BICS)<-c("bic00","bic05","bic01","bic2p","bicff")
     nconst<-log(N)/N
     pconst<-2*log(p)/N

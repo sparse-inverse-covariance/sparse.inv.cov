@@ -32,8 +32,8 @@ get.sigma<-function (A)
         ss <- ss + t(ss)
     diag(ss) <- diag(ss)/2
 
-    P <- t(P)
-    perm <- P@perm
+    # invPerm(): t(P)@perm is not the inverse permutation in Matrix >= 1.6
+    perm <- invPerm(P@perm)
     sigma <- ss[perm, perm]
 
     list(sigma = as(sigma, "symmetricMatrix"),n=n , naf = naf,iflag=iflag)
