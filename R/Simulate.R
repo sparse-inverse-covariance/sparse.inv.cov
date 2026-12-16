@@ -10,7 +10,7 @@ perm<-P@perm
 iperm<-invPerm(perm)  # invPerm(): t(P)@perm is not the inverse permutation in Matrix >= 1.6
 # permute a for minimum fillin
 # a<-a[perm,perm]
-L<-as(t(L),"dgCMatrix") # row rep = col rep of transpose
+L<-as_dgC(t(L)) # row rep = col rep of transpose
 # simulate data with this covariance matrix in this order
 set.seed(seed)
 for(i in 1:nsim){

@@ -1,7 +1,7 @@
 get.sigma<-function (A)
 {
     iflag<-0
-    A <- as(A, "dgCMatrix")
+    A <- as_dgC(A)
     p <- ncol(A)
     symmetric.A <- as(A, "symmetricMatrix")
     check<-try(res <- Cholesky(symmetric.A, LDL = FALSE, perm = TRUE),silent=T)
@@ -10,7 +10,7 @@ get.sigma<-function (A)
     P <- (expand(res)$P)
     perm <- P@perm
     symmetric.A <- symmetric.A[perm, perm]
-    L <- as(t(L), "dgCMatrix")
+    L <- as_dgC(t(L))
     n <- length(symmetric.A@i)
     naf <- length(L@i)
     nas <- length(A@i)

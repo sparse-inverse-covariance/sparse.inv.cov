@@ -26,7 +26,7 @@
              output<-matrix(0,nrow=nr,ncol=nc)
              output[,rows]<-as.matrix(sigma)
              output[,-rows]<-as.matrix(sigma1)
-             sigma<-as(output,"dgeMatrix")
+             sigma<-as(as(output,"dMatrix"),"generalMatrix")  # dgeMatrix; as(.,"dgeMatrix") is deprecated
              colnames(sigma)<-col.names
              rownames(sigma)<-rnames
              }

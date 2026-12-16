@@ -13,6 +13,9 @@
 
 suppressPackageStartupMessages(library(Matrix))
 
+# Turn deprecated Matrix coercions into errors so they are caught by the tests
+options(Matrix.warnDeprecatedCoerce = 2)
+
 test_edges <- rbind(
   c(1, 2), c(1, 3), c(1, 4), c(1, 5),       # hub at node 1
   c(5, 6), c(6, 7), c(7, 8), c(8, 9),       # chain

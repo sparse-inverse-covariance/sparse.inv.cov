@@ -19,7 +19,7 @@ hd.covsel.eq<-function(X,A,igf,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     if(type=="regn")nsel<-3
     nsel<-as.integer(nsel)
     #
-    A<-as(A,"dgCMatrix")   # added to force this
+    A<-as_dgC(A)   # added to force this
     p<-ncol(A)
     if(!init.A){
     A<-1e-4*A
@@ -37,7 +37,7 @@ hd.covsel.eq<-function(X,A,igf,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     igf<-perm.constr(symmetric.A,perm,igf)
     # permute a for minimum fillin
     symmetric.A<-symmetric.A[perm,perm]
-    L<-as(t(L),"dgCMatrix") # row rep = col rep of transpose
+    L<-as_dgC(t(L)) # row rep = col rep of transpose
     # what is L
     # reorder constraints as well
     X<-scale(X,center=TRUE,scale=corr)

@@ -6,7 +6,7 @@ get.thresh.adj<-function(obj,topno,p,include.diagonal=TRUE)
 # p is number of variables (ncol(x))
 ind<-1:topno
 di<-new("dsTMatrix",i=as.integer(obj$itop[ind]-1),j=as.integer(obj$jtop[ind]-1),x=rep(1,topno),Dim=as.integer(c(p,p)))
-di<-as(di,"dsCMatrix")
+di<-as_dsC(di)
 if(include.diagonal)diag(di)<-1
 di
 }

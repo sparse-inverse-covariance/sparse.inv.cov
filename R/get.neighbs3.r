@@ -80,7 +80,7 @@ get.neighbs<-function(X,kmax=trunc(nrow(X)/10),ff=0,cols=1:ncol(X),
         # form sparse neighbour matrices
     if (BIC01.only==TRUE){
       a01<-new("dgTMatrix",i=as.integer(ii01-1),j=as.integer(jj01-1),x=rep(1,length(ii01)),Dim=as.integer(c(p,p)))
-      a01<-as(a01,"dgCMatrix")
+      a01<-as_dgC(a01)
       a01<-a01+t(a01)
       diag(a01)<-1
       return(list(a01=a01))
@@ -92,11 +92,11 @@ get.neighbs<-function(X,kmax=trunc(nrow(X)/10),ff=0,cols=1:ncol(X),
       a2p<-new("dgTMatrix",i=as.integer(ii2p-1),j=as.integer(jj2p-1),x=rep(1,length(ii2p)),Dim=as.integer(c(p,p)))
       aff<-new("dgTMatrix",i=as.integer(iiff-1),j=as.integer(jjff-1),x=rep(1,length(iiff)),Dim=as.integer(c(p,p)))
       # coerce to sparse form and symmetrise
-      a00<-as(a00,"dgCMatrix")
-      a05<-as(a05,"dgCMatrix")
-      a01<-as(a01,"dgCMatrix")
-      a2p<-as(a2p,"dgCMatrix")
-      aff<-as(aff,"dgCMatrix")
+      a00<-as_dgC(a00)
+      a05<-as_dgC(a05)
+      a01<-as_dgC(a01)
+      a2p<-as_dgC(a2p)
+      aff<-as_dgC(aff)
       #   
       a00<-a00+t(a00); a05<-a05+t(a05); a01<-a01+t(a01); a2p<-a2p+t(a2p); aff<-aff+t(aff);
       diag(a00)<-1; diag(a05)<-1; diag(a01)<-1; diag(a2p)<-1; diag(aff)<-1;

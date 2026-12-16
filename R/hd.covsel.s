@@ -13,7 +13,7 @@ hd.covsel<-function(X,A,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     #
     # get sparse matrix representations and permutation and write out data in form
     # for optimisation code
-    A<-as(A,"dgCMatrix")   # added to force this
+    A<-as_dgC(A)   # added to force this
     p<-ncol(A)
     if(!init.A){
     A<-1e-4*A
@@ -28,7 +28,7 @@ hd.covsel<-function(X,A,nsamp,eps=1e-4,corr=FALSE,method="lbfgs",m=20,
     perm<-P@perm
     # permute a for minimum fillin
     symmetric.A<-symmetric.A[perm,perm]
-    L<-as(t(L),"dgCMatrix") # row rep = col rep of transpose
+    L<-as_dgC(t(L)) # row rep = col rep of transpose
     # what is L
     
     X<-scale(X,center=TRUE,scale=corr)
