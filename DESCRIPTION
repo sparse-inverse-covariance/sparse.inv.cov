@@ -10,7 +10,8 @@ Imports: lars, Matrix, methods
 Suggests: 
     rmarkdown,
     knitr,
-    MASS
+    MASS,
+    testthat (>= 3.0.0)
 Description: Fits very large sparse covariance selection models using efficient calculations for gradients and likelihood values.
 License: GPL (>= 2)
 URL: https://www.r-project.org
@@ -19,3 +20,4 @@ NeedsCompilation: yes
 LazyData: true
 RoxygenNote: 7.2.1
 VignetteBuilder: knitr
+Config/testthat/edition: 3
